@@ -2,11 +2,11 @@ I've written this library for Logitech Wireless GamePad F710, but it should (hop
 
 ## Button X
 
-Creating your own driver (_handler_) is pretty easy. You should include dinput.h, bind some events to functions and then call `gamepad_mainloop(DEV_LOC)`, where `DEV_LOC` is the location of the joystick device (use `JS0` for default). Here is a small example:
+Creating your own driver (_handler_) is pretty easy. You should include `dinopad.h`, bind some events to functions and then call `gamepad_mainloop(DEV_LOC)`, where `DEV_LOC` is the location of the joystick device (use `JS0` for default). Here is a small example:
 
 ```c
 #include <stdio.h>
-#include "dinput.h"
+#include "dinopad.h"
 
 void button_x(int state, int value2) {
     printf("Button X: %i\n", state);
@@ -20,7 +20,7 @@ int main() {
 
 And yey! You can now compile the program and run it:
 ```bash
-$ gcc -o driver driver.c dinput.c
+$ gcc -o driver driver.c dinopad.c
 $ ./driver
 # You press button X
 Button X: 1
@@ -33,7 +33,7 @@ Pressing CTRL+C will terminate the program.
 Pretty easy too! Just bind the correct events:
 ```c
 #include <stdio.h>
-#include "dinput.h"
+#include "dinopad.h"
 
 void j1_vert(int unknown, int push) {
     printf("J1 VERT: %i\n", push);
@@ -48,7 +48,7 @@ int main() {
 
 Now if you compile and run it:
 ```bash
-$ gcc -o driver driver.c dinput.c
+$ gcc -o driver driver.c dinopad.c
 $ ./driver
 # Moving left joystick UP VERTICALLY
 J1 VERT: 254
