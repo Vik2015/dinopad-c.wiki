@@ -18,7 +18,7 @@ int main() {
 }
 ```
 
-And yey! You can now compile the program and run it:
+You can now compile the program and run it:
 ```bash
 $ gcc -o driver driver.c dinopad.c
 $ ./driver
